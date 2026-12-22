@@ -127,7 +127,7 @@ def project_mds(emd, D_ref: np.ndarray, d_new: np.ndarray, n_components: int = 2
 
 
 def distance_analysis(emd, store, interview_phrases: pd.DataFrame, min_interview_phrases: int = 50,
-                      ai_label: str = "AI", n_perm: int = 999, seed: int = 42,
+                      ai_label: str = "AI", n_perm: int = 9999, seed: int = 42,
                       max_workers: int = 4) -> dict:
     """EMD between report documents and interview pseudo-documents.
 
