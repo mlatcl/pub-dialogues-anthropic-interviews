@@ -1,0 +1,73 @@
+# Settings for the interview analysis. Paths are relative to the repo root.
+# For machine-specific paths, create config.local.yml (gitignored); any key
+# set there overrides this file. Never put API keys in either file.
+#
+# Extraction prompts, model, word limits and the embedding model are NOT set
+# here: they are read from the dods-pub-dialogue checkout below.
+
+# --- Inputs -----------------------------------------------------------------
+# Local clone of https://github.com/mlatcl/dods-pub-dialogue. Its extraction
+# and embedding SETTINGS are always used, so interviews are extracted the way
+# the paper's reports are. (Settings only: no run of it is needed for that.)
+dods_repo: ../dods-pub-dialogue
+dods_index: pub-dialogue-v1
+
+# Where the paper's themes (clusters, labels, lenses) come from:
+#   dods    the clone's _data/corpus/ stores, once the paper's run is done
+#   bundle  a folder exported from any run, for trialling before then
+#           (make one with scripts/make_bundle.py). Results are marked TRIAL.
+themes:
+  source: bundle
+  bundle: themes/trial-bundle
+
+# Interview release: transcripts.parquet from
+# https://www.anthropic.com/institute/your-thoughts-on-ai/download/
+transcripts_path: data/transcripts.parquet
+
+# --- Outputs ----------------------------------------------------------------
+results_dir: results
+run_name: pilot            # results go to results/<run_name>/
+
+# --- Which interviews --------------------------------------------------------
+countries: [GB]            # e.g. [GB, US, CA, AU] for comparison
+languages: [en]            # prompts and quotes are English
+sample_per_country: 300    # null = all interviews; keep small while piloting
+sample_seed: 42
+
+# Question sections to extract from. The two usage questions (last_use,
+# memorable) are left out by default; add them back for completeness.
+sections:
+  - better
+  - worse
+  - uneasy
+  - help_change
+  - keep
+  - anthropic
+  - anything_else
+min_answer_words: 8        # skip sections where the participant said less
+
+# Product names (Claude, ChatGPT, ...) are always filtered from interview
+# phrases. Neil's tech-word list is declared in his 02_extract parameters but
+# not applied by his stages at the time of writing; keep this false to treat
+# interviews the same way, and switch it on if his pipeline starts applying it.
+apply_dods_tech_filter: false
+
+# --- API pacing ------------------------------------------------------------------
+max_workers: 5
+calls_per_minute: 450
+embedding_batch_size: 100
+
+# --- Comparison ---------------------------------------------------------------
+pseudo_doc_size: 50        # interviews pooled per pseudo-document for the distance map
+min_phrases_per_doc: 50    # pseudo-documents with fewer phrases are left off the map
+exclude_content_warnings: true   # skip flagged interviews when picking quotes
+
+# --- Linked evaluations (notebook 03) -------------------------------------------
+# A new extraction, not part of the report pipeline. Pilot with a stronger
+# model too (e.g. gpt-4o) and compare on the validation sheet.
+linked_model: gpt-4o-mini
+linked_temperature: 0
+linked_max_chars: 14000    # longer interviews are truncated (count reported)
+linked_report_chunks: 0    # >0: also run on this many report chunks, for contrast
+validation_sample: 60      # interviews in the hand-coding sheet
+n_bootstrap: 500           # resamples of interviews for confidence intervals

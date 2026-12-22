@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dialogue-interviews"
+version = "0.1.0"
+description = "Place Anthropic 'Your thoughts on AI' interviews onto the dods-pub-dialogue report pipeline"
+readme = "README.md"
+requires-python = ">=3.11.5"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "pyarrow>=14",
+    "scipy>=1.11",
+    "scikit-learn>=1.3",
+    "pyyaml>=6",
+    "tqdm>=4.66",
+    "matplotlib>=3.8",
+    "openpyxl>=3.1",
+    "openai>=1.40,<2",
+    "python-dotenv>=1.0",
+    "pot>=0.9.4",                # EMD solver used by dods-pub-dialogue analysis.emd
+    # The extraction function the report pipeline calls (vongole CIP-0008)
+    "vongole @ git+https://github.com/lawrennd/vongole.git",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "jupyter", "jupytext", "nbstripout"]
+
+[tool.setuptools]
+packages = ["dialogue_interviews"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

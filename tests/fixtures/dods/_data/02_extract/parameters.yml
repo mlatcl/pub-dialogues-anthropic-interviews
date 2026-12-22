@@ -1,0 +1,16 @@
+- index: pub-dialogue-v1
+  extract_model: gpt-4o-mini
+  extract_min_words: 3
+  extract_max_words: 10
+  extraction_text_char_cap: 8000
+  tech_words: [ai, nuclear, carbon capture]
+  concern_prompt_A_current: |
+    Extract concerns. Return "NO_CONCERN" if none.
+
+    Paragraph:
+    <<TEXT>>
+  benefit_prompt_A_current: |
+    Extract benefits. Return "NO_BENEFIT" if none.
+
+    Paragraph:
+    <<TEXT>>

@@ -1,0 +1,4 @@
+- index: pub-dialogue-v1
+  extract_sentinel_concern: NO_CONCERN
+  extract_sentinel_benefit: NO_BENEFIT
+  embedding_model: text-embedding-3-large
