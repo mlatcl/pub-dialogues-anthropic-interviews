@@ -34,9 +34,10 @@ languages: [en]            # prompts and quotes are English
 sample_per_country: null    # null = all interviews
 sample_seed: 42
 
-# Question sections to extract from. The two usage questions (last_use,
-# memorable) are left out by default; add them back for completeness.
+# Question sections to extract from (all nine).
 sections:
+  - last_use
+  - memorable
   - better
   - worse
   - uneasy
@@ -44,7 +45,7 @@ sections:
   - keep
   - anthropic
   - anything_else
-min_answer_words: 8        # skip sections where the participant said less
+min_answer_words: 3        # skip sections where the participant said less
 
 # Product names (Claude, ChatGPT, ...) are always filtered from interview
 # phrases. Neil's tech-word list is declared in his 02_extract parameters but
