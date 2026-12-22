@@ -182,8 +182,8 @@ API step caches and resumes, so re-running only pays for what is missing or
 failed. Notebooks are paired `.py` (jupytext) and `.ipynb` files. Edit either
 and run `jupytext --sync notebooks/*.py`.
 
-**Pilot first.** `config.yml` samples 300 UK interviews by default
-(`sample_per_country`). Set it to `null` for the full run. As a rough guide, all
+**Pilot first.** `config.yml` includes all UK English interviews (`sample_per_country: null`).
+Set a number (e.g. 300) for a quick test run. As a rough guide, all
 ~4,700 English UK interviews across the seven evaluative sections come to about
 30,000 chunks and ~60,000 extraction calls, around 2¼ hours at 450 calls/min.
 Notebook 01 prints a cost estimate before calling anything.
@@ -201,9 +201,8 @@ everything the participant said before the next main question.
   text, so it doesn't leak into the next section.
 - Long sections are split at turn or word boundaries to fit vongole's
   4,000-character input cap.
-- Sections with fewer than `min_answer_words` (8) participant words are skipped.
-- The two usage questions (last use, most memorable moment) are left out by
-  default. Add them in `config.yml` if wanted.
+- Sections with fewer than `min_answer_words` (3) participant words are skipped.
+- All nine questions are included.
 
 The text sent to the extractor is `Question: …\nAnswer: …`. Reports are
 third-person synthesis paragraphs, so this difference in input is part of what
