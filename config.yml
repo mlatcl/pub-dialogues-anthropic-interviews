@@ -31,7 +31,7 @@ run_name: pilot            # results go to results/<run_name>/
 # --- Which interviews --------------------------------------------------------
 countries: [GB]            # e.g. [GB, US, CA, AU] for comparison
 languages: [en]            # prompts and quotes are English
-sample_per_country: 300    # null = all interviews; keep small while piloting
+sample_per_country: null    # null = all interviews
 sample_seed: 42
 
 # Question sections to extract from. The two usage questions (last_use,
